@@ -1,0 +1,6 @@
+{
+  "name": "planesnet-web",
+  "private": true,
+  "type": "module",
+  "description": "Page statique d'inférence PlanesNet (aucune dépendance à installer)"
+}
