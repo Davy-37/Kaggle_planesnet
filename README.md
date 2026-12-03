@@ -1,7 +1,6 @@
 # PlanesNet : détection d'avions dans des images satellite
 
-[Portfolio](https://e-portfolio.uha.fr/view/view.php?t=11033fe815f6d51bcfd9)
-<!-- TODO(Davy) : ajouter « · [Démo](URL) » après le déploiement sur Cloudflare Pages -->
+[Portfolio](https://e-portfolio.uha.fr/view/view.php?t=11033fe815f6d51bcfd9) · [Démo](https://planesnet.pages.dev)
 
 [![CI](https://github.com/Davy-37/Kaggle_planesnet/actions/workflows/ci.yml/badge.svg)](https://github.com/Davy-37/Kaggle_planesnet/actions/workflows/ci.yml)
 
@@ -43,15 +42,17 @@ flowchart LR
 | `planesnet_timeseries.py` | Série du nombre d'images « avion » par jour, prévision SARIMAX |
 | `planesnet_runner.py` | Lance un ou plusieurs modèles supervisés en entraînement ou en test |
 | `export_onnx.py` | Export du SmallCNN en ONNX (softmax incluse) |
-| `web/` | Page statique d'inférence dans le navigateur |
-| `tests/` | Parité des probabilités entre PyTorch et ONNX Runtime |
+| `build_examples.py` | Extraction des vignettes d'exemple de la démo depuis le jeu de test |
+| `web/` | Page statique d'inférence dans le navigateur ; `web/tiling.js` découpe les grandes images en vignettes |
+| `tests/` | Parité des probabilités entre PyTorch et ONNX Runtime ; `tests/e2e/` teste la page dans Chromium |
+| `web/tests/` | Découpage en vignettes (Node.js) |
 
 ## Stack
 
 - Python, PyTorch, torchvision, scikit-learn, statsmodels, NumPy, pandas, Matplotlib
 - ONNX, ONNX Runtime, onnxruntime-web (WebAssembly)
 - HTML, CSS et JavaScript sans framework pour la page web
-- pytest, Ruff, GitHub Actions
+- pytest, Ruff, Node.js (`node --test`), Playwright, GitHub Actions
 
 ## Lancer le projet
 
@@ -60,10 +61,13 @@ git clone https://github.com/Davy-37/Kaggle_planesnet.git
 cd Kaggle_planesnet
 make install      # PyTorch CPU et dépendances (GPU : make install TORCH_INDEX=https://download.pytorch.org/whl/cu124)
 make checkpoint   # récupère runs_nn/best_model.pt (SmallCNN) depuis le commit 6ebf265
-make test         # parité PyTorch / ONNX
-make lint         # Ruff
+make test         # parité PyTorch / ONNX et découpage en vignettes (Node.js)
+make lint         # Ruff et vérification de la syntaxe JavaScript
 make export       # régénère web/model/planesnet_smallcnn.onnx
 make run          # page d'inférence sur http://localhost:8000
+make install-e2e  # Playwright et Chromium
+make e2e          # page testée dans Chromium
+make examples     # régénère web/examples/ (nécessite Data/planesnet/planesnet.json)
 make clean        # supprime les caches et le checkpoint
 ```
 
@@ -98,6 +102,17 @@ Les ARI proches de zéro montrent que les clusters ne séparent pas les images a
 
 Le modèle de la page web est le SmallCNN du tableau. Le modèle ONNX donne les mêmes probabilités que le modèle PyTorch à 1e-5 près (`make test`).
 
+## Démo
+
+La page [planesnet.pages.dev](https://planesnet.pages.dev) exécute le SmallCNN dans le navigateur : aucune image n'est envoyée à un serveur.
+
+Le modèle a été entraîné sur des vignettes PlanesNet de 20 x 20 pixels, à environ 3 m par pixel, où un avion vu du dessus remplit la vignette. Il ne reconnaît pas une photo d'avion prise de côté, et un avion trop petit dans une grande image lui échappe. La page a donc deux modes :
+
+- **Vignette** (image de 40 x 40 pixels au plus) : l'image est recadrée au centre, réduite à 20 x 20 et classée en une fois.
+- **Grande image** (au-delà de 40 x 40) : l'image est réduite selon l'échelle choisie au curseur (1x à 4x), puis découpée en vignettes 20 x 20 qui se chevauchent, avec un pas de 10 pixels. Le modèle les traite par lots de 256. La page affiche une carte de chaleur des probabilités, un cadre sur chaque vignette au-dessus de 50 %, et le nombre de détections : les vignettes qui se chevauchent comptent pour une seule. L'analyse est limitée à 4 000 vignettes. Il faut régler l'échelle pour qu'un avion fasse environ 20 pixels.
+
+La section « Essayer un exemple » propose 6 vignettes du jeu de test (découpage 70 / 15 / 15 de `make_splits`, graine 42) : les 3 premières avec avion et les 3 premières sans avion, dans l'ordre du jeu de test, choisies sans regarder la réponse du modèle. Elles sont produites par `make examples`. Un clic lance l'inférence et affiche la vraie étiquette sous la vignette. Ces vignettes viennent du jeu PlanesNet ([Kaggle, rhammell](https://www.kaggle.com/datasets/rhammell/planesnet)), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Déployer la page sur Cloudflare Pages
 
 La page est un site statique : le dossier `web/` se publie tel quel, sans étape de build.
@@ -120,8 +135,8 @@ npx wrangler pages deploy web --project-name planesnet
 - Une seule exécution avec une seule graine : pas d'écart-type sur les résultats.
 - Le MLP, le ResNet18 et l'arbre de décision n'ont pas de métriques enregistrées.
 - Le déséquilibre des classes (3 images sans avion pour 1 avec) n'est compensé que par l'arbre de décision ; pour les réseaux, l'option `--class-weight` existe mais est désactivée par défaut.
-- La page web n'est fiable que sur des images du même type que PlanesNet (vue satellite, 20 x 20 pixels).
+- La page web n'est fiable que sur des images du même type que PlanesNet (vue satellite du dessus, environ 3 m par pixel). En mode grande image, une même zone peut être signalée par plusieurs vignettes, et une mauvaise échelle fait apparaître de fausses détections.
 
 ## Licence
 
-[MIT](LICENSE)
+Code : [MIT](LICENSE). Vignettes de `web/examples/` : jeu PlanesNet, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
