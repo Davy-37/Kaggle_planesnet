@@ -1,0 +1,5 @@
+# Export ONNX, tests et lint.
+onnx>=1.16
+onnxruntime>=1.18
+pytest>=8.0
+ruff>=0.6

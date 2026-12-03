@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Données PlanesNet (à télécharger, voir README)
+Data/
+
+# Sorties des scripts : modèles, métriques, figures
+runs/
+runs_*/
+*.pt
+*.joblib
+
+# Éditeurs
+.vscode/
+.idea/
