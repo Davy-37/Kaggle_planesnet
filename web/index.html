@@ -42,12 +42,27 @@
       </div>
     </section>
 
+    <section id="large" class="large" hidden>
+      <div class="controls">
+        <label for="scale">Échelle (réduction avant découpage)</label>
+        <input id="scale" type="range" min="1" max="4" step="0.5" value="1">
+        <output id="scale-value" for="scale">1x</output>
+      </div>
+      <canvas id="heat" width="0" height="0"></canvas>
+      <p id="detections" class="detections"></p>
+      <p class="hint">Rouge : probabilité « avion » de chaque zone. Cadres : vignettes
+        20 x 20 au-dessus de 50 %.</p>
+    </section>
+
     <section class="notes">
       <h2>À savoir</h2>
       <ul>
         <li>Le modèle a été entraîné sur les images satellite 20 x 20 de PlanesNet : il n'est
           fiable que sur ce type d'image.</li>
-        <li>Une image plus grande est recadrée au centre puis réduite à 20 x 20 pixels.</li>
+        <li>Jusqu'à 40 x 40 pixels, l'image est recadrée au centre puis réduite à 20 x 20
+          pixels et classée en une fois.</li>
+        <li>Au-delà, elle est réduite selon l'échelle choisie, puis découpée en vignettes
+          20 x 20 qui se chevauchent (pas de 10 pixels), dans la limite de 4 000 vignettes.</li>
         <li>Seuil de décision : 50 %.</li>
       </ul>
     </section>
