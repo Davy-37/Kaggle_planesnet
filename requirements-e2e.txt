@@ -1,0 +1,4 @@
+# Test de la page dans un navigateur (make e2e).
+playwright>=1.45
+pytest>=8.0
+pillow>=10.0
