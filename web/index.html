@@ -21,6 +21,9 @@
       <input id="file" type="file" accept="image/*" disabled>
       <span>Déposez une image ici, cliquez pour en choisir une, ou collez-la (Ctrl+V).</span>
     </label>
+    <p class="hint">Le modèle reconnaît des avions vus du dessus sur des images satellite
+      (environ 3 m par pixel), pas des photos d'avions en vol. Pour une grande image, réglez
+      l'échelle pour que les avions fassent environ 20 pixels.</p>
 
     <p id="status" class="status">Chargement du modèle…</p>
 
@@ -68,8 +71,16 @@
     </section>
   </main>
   <footer>
-    <a href="https://github.com/Davy-37/Kaggle_planesnet">Code source</a> ·
-    <a href="https://e-portfolio.uha.fr/view/view.php?t=11033fe815f6d51bcfd9">Portfolio</a>
+    <p>
+      <a href="https://github.com/Davy-37/Kaggle_planesnet">Code source</a> ·
+      <a href="https://e-portfolio.uha.fr/view/view.php?t=11033fe815f6d51bcfd9">Portfolio</a>
+    </p>
+    <p class="attribution">
+      Données : jeu <a href="https://www.kaggle.com/datasets/rhammell/planesnet">PlanesNet</a>
+      (Kaggle, rhammell), sous licence
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      Les vignettes d'exemple en sont extraites, sans modification.
+    </p>
   </footer>
 </body>
 </html>
