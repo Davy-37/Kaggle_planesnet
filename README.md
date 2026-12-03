@@ -124,4 +124,4 @@ npx wrangler pages deploy web --project-name planesnet
 
 ## Licence
 
-TODO(Davy) : aucune licence pour l'instant.
+[MIT](LICENSE)
