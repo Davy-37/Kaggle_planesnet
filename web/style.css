@@ -122,3 +122,42 @@ footer {
 footer a {
   color: var(--accent);
 }
+
+.example-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 7.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.example:hover {
+  border-color: var(--accent);
+}
+
+.example img {
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+}
+
+.truth {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hint {
+  color: var(--muted);
+}
