@@ -113,21 +113,6 @@ Le modèle a été entraîné sur des vignettes PlanesNet de 20 x 20 pixels, à 
 
 La section « Essayer un exemple » propose 6 vignettes du jeu de test (découpage 70 / 15 / 15 de `make_splits`, graine 42) : les 3 premières avec avion et les 3 premières sans avion, dans l'ordre du jeu de test, choisies sans regarder la réponse du modèle. Elles sont produites par `make examples`. Un clic lance l'inférence et affiche la vraie étiquette sous la vignette. Ces vignettes viennent du jeu PlanesNet ([Kaggle, rhammell](https://www.kaggle.com/datasets/rhammell/planesnet)), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-## Déployer la page sur Cloudflare Pages
-
-La page est un site statique : le dossier `web/` se publie tel quel, sans étape de build.
-
-1. Dans le tableau de bord Cloudflare : Workers & Pages, Create, Pages, Connect to Git, puis choisir le dépôt `Kaggle_planesnet`.
-2. Réglages du build : framework preset « None », build command vide, build output directory `web`.
-3. Save and Deploy. La page est servie sur `https://<nom-du-projet>.pages.dev`, et chaque push sur `main` la redéploie.
-
-Variante en ligne de commande, sans connecter le dépôt :
-
-```bash
-npx wrangler login
-npx wrangler pages deploy web --project-name planesnet
-```
-
 ## Limites
 
 - Le découpage est aléatoire et ne tient pas compte des scènes : des images d'une même scène peuvent se retrouver à la fois dans l'entraînement et dans le test, ce qui rend probablement les scores optimistes.
