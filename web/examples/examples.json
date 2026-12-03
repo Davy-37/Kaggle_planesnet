@@ -1,0 +1,32 @@
+[
+  {
+    "file": "avion-1.png",
+    "label": 1,
+    "index": 3143
+  },
+  {
+    "file": "avion-2.png",
+    "label": 1,
+    "index": 1604
+  },
+  {
+    "file": "avion-3.png",
+    "label": 1,
+    "index": 755
+  },
+  {
+    "file": "sans-avion-1.png",
+    "label": 0,
+    "index": 8678
+  },
+  {
+    "file": "sans-avion-2.png",
+    "label": 0,
+    "index": 16987
+  },
+  {
+    "file": "sans-avion-3.png",
+    "label": 0,
+    "index": 22367
+  }
+]
