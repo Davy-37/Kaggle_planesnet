@@ -28,11 +28,21 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Installer les dépendances
         run: make install
 
       - name: Lint
         run: make lint
 
-      - name: Tests (parité PyTorch / ONNX)
+      - name: Tests (parité PyTorch / ONNX, découpage en vignettes)
         run: make test
+
+      - name: Test de la page dans Chromium
+        run: |
+          make install-e2e
+          python -m playwright install-deps chromium
+          make e2e
