@@ -9,8 +9,8 @@ Comparaison de modèles supervisés et non supervisés pour détecter un avion d
 
 ## Contexte
 
-- Cours : TODO(Davy) (intitulé du cours et école)
-- Équipe : TODO(Davy)
+- Cours : Fouille de données, ENSISA, 2e année, semestre 7
+- Équipe : projet individuel
 - Période : expériences en novembre 2025, refactorisation en mars 2026, export ONNX et page web en décembre 2026
 
 ## Données
